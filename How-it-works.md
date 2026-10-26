@@ -21,17 +21,14 @@ simulator.
 
 ```mermaid
 flowchart LR
-    CLI["swiftshot CLI"] -->|"xcodebuild, once"| APP["MyApp.app<br/>(simulator build, Debug)"]
-    CLI --> FAN{"one job per<br/>device × language"}
-    FAN --> H1["swiftshot-simhost"]
-    FAN --> H2["swiftshot-simhost"]
-    FAN --> H3["…"]
-    H1 -->|"spawns"| P1["MyApp process<br/>on the Mac<br/>+ swiftshot agent"]
-    H2 -->|"spawns"| P2["MyApp process<br/>+ swiftshot agent"]
-    APP -.-> P1
-    APP -.-> P2
+    CLI["swiftshot"] -->|"xcodebuild, once"| APP["MyApp.app<br/>simulator build, Debug"]
+    APP --> FAN{"one job per<br/>device × language,<br/>in parallel"}
+    FAN --> P1["simhost → MyApp process<br/>iPhone 17 Pro Max · en-US"]
+    FAN --> P2["simhost → MyApp process<br/>iPhone 17 Pro Max · de-DE"]
+    FAN --> P3["simhost → MyApp process<br/>iPad Pro 13-inch · en-US"]
     P1 -->|"every preview ×<br/>appearance × text size"| OUT[("screenshots/&lt;lang&gt;/*.png<br/>screenshots.html<br/>swiftshot-report.json")]
     P2 --> OUT
+    P3 --> OUT
 ```
 
 The jobs run in parallel, up to half the Mac's cores. A job starts in about a second and then
@@ -51,27 +48,24 @@ frameworks. It runs as a normal process once it gets what `launchd_sim` in a boo
 would give it, plus the services a booted device provides.
 
 ```mermaid
-flowchart TB
-    subgraph MAC["Your Mac (macOS)"]
+flowchart LR
+    SH["<b>swiftshot-simhost</b><br/>Mac program"]
+    RT[("Simulator<br/>runtime")]
+    subgraph PROC["MyApp process: the simulator binary, run directly on the Mac"]
         direction TB
-        SH["<b>swiftshot-simhost</b><br/>Metal: MTLSimImplementation<br/>IOSurface: IOSurfaceRemoteServer<br/>shader compiler: MTLCompilerService broker"]
-        subgraph PROC["MyApp process (simulator binary, run directly)"]
-            direction TB
-            A["Your app and its previews"]
-            AG["<b>swiftshot agent</b> (injected)<br/>preview discovery · device geometry<br/>status bar · capture"]
-            UI["UIKit · SwiftUI<br/>(from the simulator runtime)"]
-            CA["Core Animation render server<br/>(in-process)"]
-            FD["<b>Virtual display</b><br/>SimFramebufferClient replacement"]
-            SHIM["<b>NoBoot shim</b><br/>redirects XPC connections"]
-            A --> UI --> CA --> FD
-            AG --> UI
-            AG --> CA
-        end
-        SH -->|"posix_spawn with DYLD_ROOT_PATH<br/>and DYLD_INSERT_LIBRARIES"| PROC
-        SHIM <-->|"Mach ports"| SH
-        FD -->|"IOSurface"| PNG["PNG"]
+        AG["<b>swiftshot agent</b><br/>finds previews · fakes device geometry<br/>status bar · capture"]
+        A["your previews"]
+        UI["UIKit · SwiftUI"]
+        CA["Core Animation render server<br/>(in-process)"]
+        FD["<b>virtual display</b><br/>replaces SimFramebufferClient"]
+        SHIM["<b>NoBoot shim</b><br/>routes system XPC to simhost"]
+        AG --> A --> UI --> CA --> FD
+        CA -.- SHIM
     end
-    RT[("Simulator runtime<br/>RuntimeRoot")] -.->|"frameworks"| UI
+    SH -->|"starts app,<br/>injects agent + shim"| AG
+    SHIM <-.->|"Metal · IOSurface ·<br/>shader compiler"| SH
+    RT -.->|"frameworks"| UI
+    FD -->|"IOSurface"| PNG[("PNG")]
 ```
 
 **Environment.** The CLI sets what a booted device's launchd would: `SIMULATOR_ROOT` and
@@ -273,16 +267,16 @@ machine.
 
 ```mermaid
 flowchart TB
+    subgraph SS["swiftshot"]
+        direction TB
+        S1["build app"] --> S2["for each device × language, in parallel:<br/>start one process (~1 s)"]
+        S2 --> S3["for each preview: render one frame"]
+    end
     subgraph FL["fastlane snapshot"]
         direction TB
         F1["build app + UI tests"] --> F2["for each device: boot simulator"]
         F2 --> F3["for each language: install test runner,<br/>launch the app"]
         F3 --> F4["for each screen: relaunch,<br/>tap to the screen, wait, capture"]
-    end
-    subgraph SS["swiftshot"]
-        direction TB
-        S1["build app"] --> S2["for each device × language, in parallel:<br/>start one process (~1 s)"]
-        S2 --> S3["for each preview: render one frame"]
     end
 ```
 
