@@ -286,4 +286,4 @@ flowchart TB
 | simulators booted | one per device | none |
 | app launches | one per screen, device and language | one per device and language |
 | getting to a screen | XCUITest taps | the preview is the screen |
-| per screenshot | about 50 s on a free GitHub runner | under a second |
+| per screenshot, free GitHub runner | 103 s | 1.2–1.9 s, build included |
