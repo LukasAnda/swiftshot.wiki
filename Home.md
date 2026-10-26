@@ -7,6 +7,7 @@ iOS version, language and appearance, without booting a simulator.
 - [[Configuration]]: `swiftshot.json` and per-screenshot settings
 - [[Command line]]: every command and flag
 - [[CI]]: GitHub Actions and other CI systems
+- [[Device frames]]: Apple bezels, App Store titles and backgrounds
 - [[Migrating from fastlane]]: replace `fastlane snapshot`
 - [[How it works]]: why it's fast and how output stays pixel identical
 - [[Troubleshooting]]

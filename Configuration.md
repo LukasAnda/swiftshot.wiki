@@ -62,6 +62,13 @@ flags override the file.
 | `shutdown_simulators` | `false` | shut down simulators afterwards |
 | `device_set` | | isolated CoreSimulator device set |
 | `template_cache` | `~/Library/Caches/swiftshot/templates.noindex` | boot templates for booted modes |
+| `frame` | `none` | `plain` or `appstore`, see [[Device frames]] |
+| `frame_color` | per model | bezel colour, e.g. `"Deep Blue"` or `{"iPad Pro 13-inch (M5)": "Silver"}` |
+| `framefile` | found like frameit | frameit `Framefile.json` |
+| `frame_background` | grey | App Store background: `#RRGGBB` or an image |
+| `frame_output` | `<output>-framed` | where plain frames go |
+| `frame_cache` | `~/Library/Caches/swiftshot/frames` | downloaded bezels |
+| `accept_bezel_license` | `false` | accept Apple's Design Resources License without a prompt (CI) |
 | `screens` | `[]` | per-screenshot settings, below |
 
 ## Per-screenshot settings
@@ -75,6 +82,7 @@ Each rule matches previews by name or `*` glob. The first matching rule wins.
 | `full_length` | `true` / `false` |
 | `delay` | seconds |
 | `skip` | `true` leaves the preview out |
+| `frame` | `plain`, `appstore` or `none` for this preview |
 
 On the command line:
 

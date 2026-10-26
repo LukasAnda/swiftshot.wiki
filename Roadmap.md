@@ -1,37 +1,30 @@
-What's planned for upcoming versions. Version numbers are targets and can move. Each version has a
-[milestone](https://github.com/LukasAnda/swiftshot/milestone) that tracks its work.
+What's planned, in rough order. Nothing here has a date yet.
 [Open a feature request](https://github.com/LukasAnda/swiftshot/issues/new?template=feature_request.yml)
 to suggest something or to say what you need most.
 
-| version | | status |
-|---|---|---|
-| [v0.3.0](https://github.com/LukasAnda/swiftshot/milestone/1) | [Homebrew](#v030--homebrew) | planned |
-| [v0.4.0](https://github.com/LukasAnda/swiftshot/milestone/2) | [Android: Jetpack Compose](#v040--android-jetpack-compose) | planned |
-| [v0.5.0](https://github.com/LukasAnda/swiftshot/milestone/3) | [Compose Multiplatform](#v050--compose-multiplatform) | planned |
-| [v0.6.0](https://github.com/LukasAnda/swiftshot/milestone/4) | [Flutter](#v060--flutter) | planned |
-| [v0.7.0](https://github.com/LukasAnda/swiftshot/milestone/5) | [IDE plugins](#v070--ide-plugins) | planned |
-
-## v0.3.0 · Homebrew
+## Homebrew
 
 `brew install swiftshot`, with updates through `brew upgrade`. The GitHub Action and the install
 script stay.
 
-## v0.4.0 · Android: Jetpack Compose
+## Android: Jetpack Compose
 
 Screenshots of `@Preview` composables for every device, locale, font scale and dark mode, from
-one command, with the same output layout and gallery.
+one command, with the same output layout and gallery. The goal is to be faster than Paparazzi and
+Roborazzi, measured the same way as the fastlane comparison: same previews, same machine, public
+workflow.
 
-## v0.5.0 · Compose Multiplatform
+## Compose Multiplatform
 
 Shared composables rendered for iOS and Android from one configuration, so a multiplatform app
 gets App Store and Play Store screenshots in one run.
 
-## v0.6.0 · Flutter
+## Flutter
 
 Screenshots of Flutter widgets on iOS and Android devices, with the same matrix of devices,
 languages, text sizes and appearances.
 
-## v0.7.0 · IDE plugins
+## IDE plugins
 
 See screenshots while you edit, without leaving the IDE:
 

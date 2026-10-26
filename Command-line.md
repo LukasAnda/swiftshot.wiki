@@ -3,6 +3,7 @@
 ```
 USAGE
   swiftshot [run|list|devices|calibrate|emit-table|init] [options]
+  swiftshot frame [<dir>] [frame options]
 
 COMMANDS
   run         Build, render every preview for every device × iOS × language × appearance (default)
@@ -12,6 +13,8 @@ COMMANDS
   emit-table  Merge calibration.json files into the built-in device table (maintainers)
   init        Write a swiftshot.json for the project here: scheme, watch scheme, languages and
               App Store devices detected (alias auto-setup; --force overwrites an existing one)
+  frame       Put existing screenshots (<dir>, default --output) into device frames, like
+              `fastlane frameit`. Plain unless --frame appstore.
 
 BUILD
   --project <path> | --workspace <path>   Xcode project or workspace
@@ -46,6 +49,20 @@ OUTPUT
   --no-status-bar                         Leave out the system status bar (9:41, full battery), which is
                                           drawn like on a device by default
 
+DEVICE FRAMES (Apple's Product Bezels, downloaded on first use)
+  --frame [plain|appstore|none]           plain: the device with the screenshot in it, transparent, in
+                                          <output>-framed/<lang>/<name>_framed.png.
+                                          appstore: App Store size with background and localized title
+                                          (title.strings / Framefile.json), as <lang>/<name>_framed.png
+                                          next to the original, which fastlane deliver uploads instead.
+  --frame-color "Deep Blue,iPad Pro 13-inch (M5)=Silver"
+                                          Bezel colour, for all devices or per device (default per model)
+  --framefile <path>                      frameit Framefile.json (default: found like frameit does)
+  --frame-background <#RRGGBB|image>      App Store background (default: light or dark grey by appearance)
+  --frame-output <dir>                    Where plain frames go (default <output>-framed)
+  --frame-cache <dir>                     Bezel cache (default ~/Library/Caches/swiftshot/frames)
+  --accept-bezel-license                  Accept Apple's Design Resources License without the prompt (CI)
+
 RENDERING
   --mode virtual|device                   virtual (default): every device rendered without booting a simulator.
                                           device: a booted simulator per device, framebuffer capture (the
@@ -63,7 +80,7 @@ RENDERING
 PER SCREENSHOT
   --screen "<preview>: key=v1,v2 key=v"     Override settings for previews matching <preview> (glob), repeatable.
                                           keys: appearances, languages, devices, ios, text_sizes, full_length,
-                                          delay, skip
+                                          delay, skip, frame
                                           e.g. --screen "Welcome: appearances=light,dark languages=en-US"
                                           (or a "screens" array in the JSON config; first match wins)
 

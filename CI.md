@@ -39,6 +39,20 @@ Upload to App Store Connect after rendering:
       - run: fastlane deliver --skip_binary_upload --skip_metadata --overwrite_screenshots --force
 ```
 
+## Device frames on CI
+
+Accept Apple's bezel license with a flag, and cache the downloaded bezels between runs:
+
+```yaml
+      - uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/swiftshot/frames
+          key: swiftshot-frames-v1
+      - uses: LukasAnda/swiftshot@v0.2.0
+        with:
+          args: --frame appstore --accept-bezel-license
+```
+
 ## Other CI
 
 ```
